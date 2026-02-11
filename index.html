@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Space Shuttle Project - Student Work</title>
+    <style>
+        body {
+            background-color: #222;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        canvas {
+            background-color: black;
+            border: 2px solid #555;
+            margin-top: 20px;
+        }
+        .controls {
+            margin: 20px auto;
+            padding: 15px;
+            background: #333;
+            width: 80%;
+            border-radius: 10px;
+        }
+        .slider-group {
+            display: inline-block;
+            margin: 10px;
+        }
+    </style>
+
+    <!-- Vertex Shader -->
+    <!-- <script id="vertex-shader" type="x-shader/x-vertex">
+        attribute vec3 aPosition;
+        uniform mat4 uModelMatrix;
+        uniform mat4 uViewMatrix;
+        uniform mat4 uProjectionMatrix;
+        void main() {
+            gl_Position = uProjectionMatrix * uViewMatrix * uModelMatrix * vec4(aPosition, 1.0);
+        }
+    </script> -->
+
+    <!-- Fragment Shader -->
+    <!-- <script id="fragment-shader" type="x-shader/x-fragment">
+        precision mediump float;
+        uniform vec3 uColor;
+        void main() {
+            gl_FragColor = vec4(uColor, 1.0);
+        }
+    </script> -->
+    <canvas id="glCanvas" width="800" height="600"></canvas>
+
+    <div class="controls">
+        <h3>Controls</h3>
+        <div class="slider-group">
+            <label>Shuttle Rotation Y: </label>
+            <input type="range" id="shuttleYRotation" min="-180" max="180" value="0">
+            <span id="shuttleYVal">0</span>
+        </div>
+        <div class="slider-group">
+            <label>Shuttle Rotation X: </label>
+            <input type="range" id="shuttleXRotation" min="-180" max="180" value="0">
+            <span id="shuttleXVal">0</span>
+        </div>
+        <br>
+        <div class="slider-group">
+            <label>Left Wing Flap: </label>
+            <input type="range" id="leftWingFlap" min="-30" max="30" value="0">
+            <span id="leftWingVal">0</span>
+        </div>
+        <div class="slider-group">
+            <label>Right Wing Flap: </label>
+            <input type="range" id="rightWingFlap" min="-30" max="30" value="0">
+            <span id="rightWingVal">0</span>
+        </div>
+        <div class="slider-group">
+            <label>Rudder: </label>
+            <input type="range" id="rudderRotation" min="-30" max="30" value="0">
+            <span id="rudderVal">0</span>
+        </div>
+        <br>
+        <button id="animateBtn">Start Animation</button>
+    </div>
+
+    <!-- Load gl-matrix library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.8.1/gl-matrix-min.js"></script>
+    <script src="main.js"></script>
+   
+
+
+</body>
+</html>
